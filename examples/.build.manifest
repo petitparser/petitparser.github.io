@@ -3,6 +3,7 @@ bibtex/bibtex.dart.js
 bibtex/bibtex.html
 dart/dart.dart.js
 dart/dart.html
+index.dart.js
 index.html
 json/json.dart.js
 json/json.html
@@ -49,7 +50,6 @@ python/python.dart.js
 python/python.html
 regexp/regexp.dart.js
 regexp/regexp.html
-shared/shared.dart.js
 shared/style.css
 smalltalk/smalltalk.dart.js
 smalltalk/smalltalk.html
