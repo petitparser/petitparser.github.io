@@ -220,7 +220,7 @@ jn:function jn(){},
 ns(a){var s=A.nr(a)
 if(s!=null)return s
 return"minified:"+a},
-rC(a,b){var s
+rD(a,b){var s
 if(b!=null){s=b.x
 if(s!=null)return s}return t.dX.b(a)},
 q(a){var s
@@ -489,7 +489,7 @@ for(o=s.length,r=0;r<o;++r){q=s[r]
 if(p[q]===a)return q}throw A.n(A.c4("Field name "+a+" not found.",null))},
 kn(a){return v.getIsolateTag(a)},
 au(){return v.G},
-rz(a,b,c){Object.defineProperty(a,b,{value:c,enumerable:false,writable:true,configurable:true})},
+rA(a,b,c){Object.defineProperty(a,b,{value:c,enumerable:false,writable:true,configurable:true})},
 qJ(a){var s,r,q,p,o,n=A.e($.nh.$1(a)),m=$.kl[n]
 if(m!=null){Object.defineProperty(a,v.dispatchPropertyName,{value:m,enumerable:false,writable:true,configurable:true})
 return m.i}s=$.kt[n]
@@ -3491,7 +3491,7 @@ a7.a=a7.b=a7.c=0
 f=!1
 e=new A.kw(a7,h)
 d=A.bX(j,new A.ku(a7,e),m)
-a3=new A.co(A.fO(A.oH($.nT(),d,null,new A.kv(a7),null,t.o),"stream",t.K),t.kq)
+a3=new A.co(A.fO(A.oH($.nR(),d,null,new A.kv(a7),null,t.o),"stream",t.K),t.kq)
 p=8
 case 11:s=13
 return A.k7(a3.v(),$async$bY)
@@ -3601,7 +3601,7 @@ c8=$.ba
 $.nV().textContent="Page "+c8+" of "+c7
 $.lT().disabled=$.ba<=1
 $.lS().disabled=$.ba>=c7
-c8=$.nR()
+c8=$.nS()
 c8.innerHTML=""
 if(c6===0){s=A.h(A.h(v.G.document).createElement("div"))
 s.className="status-card"
@@ -3721,7 +3721,7 @@ A.qP()
 s=t.gX
 r=s.h("~(1)?")
 s=s.c
-A.aJ($.nS(),m,r.a(new A.kx()),!1,s)
+A.aJ($.nT(),m,r.a(new A.kx()),!1,s)
 q=$.d_()
 A.aJ(q,"keydown",r.a(new A.ky()),!1,s)
 A.aJ(q,"input",r.a(new A.kz()),!1,s)
@@ -8771,24 +8771,24 @@ s($,"ro","nJ",()=>{var r=t.N
 return A.aa(["amp","&","lt","<","gt",">","quot",'"',"apos","'","rsquo","\u2019","lsquo","\u2018","rdquo","\u201d","ldquo","\u201c","mdash","\u2014","ndash","\u2013","hellip","\u2026","nbsp"," ","ouml","\xf6","Ouml","\xd6","auml","\xe4","Auml","\xc4","uuml","\xfc","Uuml","\xdc","eacute","\xe9","Eacute","\xc9"],r,r)})
 s($,"rm","nI",()=>{var r=t.N
 return new A.d4(A.f9(A.qI(),"type expected"),A.f9(A.Y("^ \t\n\r,{}()"),"citation key expected"),A.f9(A.Y("a-zA-Z0-9_-"),"field name expected"),A.f9(A.Y("^ \t\n\r\"#%'(),={}"),"raw string expected"),A.E(A.k("\\"),A.qk(!1),r,r),A.oc(A.E(A.k("%"),A.oE(A.Y("^\r\n")),r,r),"line comment expected"),A.f9(A.Y("^@%\r\n"),null))})
-s($,"rH","nT",()=>{var r=$.nI()
+s($,"ry","nR",()=>{var r=$.nI()
 return r.eH(r.cK(),t.o)})
 s($,"r2","lN",()=>new A.dj().bC())
 s($,"rx","d_",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#bib-source",t.z)
 return r==null?A.h(r):r})
-s($,"rD","nS",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#load-btn",t.z)
+s($,"rE","nT",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#load-btn",t.z)
 return r==null?A.h(r):r})
-s($,"rE","l_",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#loading-indicator",t.z)
+s($,"rF","l_",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#loading-indicator",t.z)
 return r==null?A.h(r):r})
-s($,"rF","l0",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#loading-status",t.z)
+s($,"rG","l0",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#loading-status",t.z)
 return r==null?A.h(r):r})
 s($,"rL","fS",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#progress-bar",t.z)
 return r==null?A.h(r):r})
-s($,"rB","lR",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#error-box",t.z)
+s($,"rC","lR",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#error-box",t.z)
 return r==null?A.h(r):r})
 s($,"rP","lW",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#stats",t.z)
 return r==null?A.h(r):r})
-s($,"ry","kZ",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#controls",t.z)
+s($,"rz","kZ",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#controls",t.z)
 return r==null?A.h(r):r})
 s($,"rN","lU",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#search-input",t.z)
 return r==null?A.h(r):r})
@@ -8804,9 +8804,9 @@ s($,"rJ","nV",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#page
 return r==null?A.h(r):r})
 s($,"rK","lT",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#prev-page-bottom",t.z)
 return r==null?A.h(r):r})
-s($,"rG","lS",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#next-page-bottom",t.z)
+s($,"rH","lS",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#next-page-bottom",t.z)
 return r==null?A.h(r):r})
-s($,"rA","nR",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#entries-list",t.z)
+s($,"rB","nS",()=>{var r=A.as(A.ak(A.au(),"document",t.m),"querySelector","#entries-list",t.z)
 return r==null?A.h(r):r})
 s($,"rw","nQ",()=>A.f7("^\\d{4}$"))
 s($,"rs","nM",()=>A.f7("[^a-z0-9_-]"))

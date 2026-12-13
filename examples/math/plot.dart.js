@@ -2271,12 +2271,12 @@ eZ:function eZ(){},
 k6(a,b){var s=new A.b3(a)
 return s.ai(s,new A.k7(),t.N).a7(0)},
 k7:function k7(){},
-md(a,b,c){var s=new A.b3(a),r=s.ai(s,new A.jN(),t.eN)
+md(a,b,c){var s=new A.b3(a),r=s.ai(s,new A.k2(),t.eN)
 return A.mc(r,!1)},
 mc(a,b){var s,r,q,p,o,n,m,l,k,j=A.aI(a,t.eN)
 j.$flags=1
 s=j
-B.b.bX(s,new A.jM())
+B.b.bX(s,new A.k1())
 r=A.j([],t.lU)
 for(j=s.length,q=0;q<s.length;s.length===j||(0,A.bM)(s),++q){p=s[q]
 if(r.length===0)B.b.p(r,p)
@@ -2302,8 +2302,8 @@ k=B.f.a5(B.b.gS(r).b-B.b.gM(r).a+31+1,5)
 j=new A.ew(j.a,n.b,new Uint32Array(k))
 j.cq(r)
 return j}},
-jN:function jN(){},
-jM:function jM(){},
+k2:function k2(){},
+k1:function k1(){},
 B(a,b){return A.l1(a,null,b)},
 l1(a,b,c){var s=b==null?A.kE():b,r=A.aI(a,c.h("d<0>"))
 r.$flags=1
@@ -2801,22 +2801,22 @@ break
 default:r=A.lQ(a)}return r},
 lF(a,b,c){return b==null?A.lQ(a):b},
 lQ(a){return A.bp(A.e9(a,"Unknown function",null))},
-k2:function k2(){},
+k0:function k0(){},
+jR:function jR(){},
+jS:function jS(){},
 jT:function jT(){},
 jU:function jU(){},
 jV:function jV(){},
 jW:function jW(){},
-jX:function jX(){},
-jY:function jY(){},
-jS:function jS(){},
-jZ:function jZ(){},
-jR:function jR(){},
-k_:function k_(){},
 jQ:function jQ(){},
-k0:function k0(){},
+jX:function jX(){},
 jP:function jP(){},
-k1:function k1(){},
+jY:function jY(){},
 jO:function jO(){},
+jZ:function jZ(){},
+jN:function jN(){},
+k_:function k_(){},
+jM:function jM(){},
 aD(a,b,c,d,e){var s=A.pb(new A.iH(c),t.m)
 s=s==null?null:A.b0(s)
 if(s!=null)a.addEventListener(b,s,!1)
@@ -5156,11 +5156,11 @@ if(s!=null)return s
 if(a<32)return"\\x"+B.c.ep(B.f.f_(a,16),2,"0")
 return A.c7(a)},
 $S:95}
-A.jN.prototype={
+A.k2.prototype={
 $1(a){A.i(a)
 return new A.a4(a,a)},
 $S:112}
-A.jM.prototype={
+A.k1.prototype={
 $2(a,b){var s,r=t.eN
 r.a(a)
 r.a(b)
@@ -6713,7 +6713,7 @@ j(a){return"Application{"+this.a+"}"}}
 A.fp.prototype={
 $1(a){return t.k.a(a).ag(this.a)},
 $S:107}
-A.k2.prototype={
+A.k0.prototype={
 $0(){var s,r,q,p,o,n,m,l,k,j,i=null,h="digit expected",g=9007199254740991,f=t.k,e=A.qk(f),d=t.af,c=A.j([],d)
 d=A.j([],d)
 s=A.j([],t.br)
@@ -6730,41 +6730,41 @@ k=t.hG
 B.b.p(c,k.a(A.J(A.aK(new A.a3("number expected",A.G(p,new A.Y(i,n,t.mV),new A.Y(i,A.G(m,new A.Y(i,A.a_(l,j,!1),t.P),A.K(A.a_(B.j,h,!1),1,g,q),q,t.T,o),t.k3),o,t.lq,t.mu)),q),A.q3(),!1,q,f)))
 o=A.aK(new A.a3("name expected",A.F(A.a_(B.v,"letter expected",!1),A.a0(A.a_(B.T,"letter or digit expected",!1),0,g,i),q,q)),q)
 m=t.eY
-n=A.J(A.lk(e,A.aK(A.q(","),q),0,g,f,q),new A.jT(),!1,t.oD,m)
+n=A.J(A.lk(e,A.aK(A.q(","),q),0,g,f,q),new A.jR(),!1,t.oD,m)
 p=A.aK(A.q("("),q)
-B.b.p(c,k.a(A.a5(A.F(o,new A.Y(B.Z,A.ll(n,A.aK(A.q(")"),q),p,m),t.l0),q,m),new A.jU(),q,m,f)))
+B.b.p(c,k.a(A.a5(A.F(o,new A.Y(B.Z,A.ll(n,A.aK(A.q(")"),q),p,m),t.l0),q,m),new A.jS(),q,m,f)))
 m=A.aK(A.q("("),q)
 p=A.aK(A.q(")"),q)
 n=t.dF
 n.a(m)
 n.a(p)
-n=t.fq.a(new A.jV())
+n=t.fq.a(new A.jT())
 B.b.p(d,A.S(A.G(m,e,p,q,f,q),n,q,f,q,f))
-r.ak().eG(A.aK(A.q("^"),q),new A.jW(),q)
+r.ak().eG(A.aK(A.q("^"),q),new A.jU(),q)
 n=r.ak()
-n.bJ(A.aK(A.q("+"),q),new A.jX(),q)
-n.bJ(A.aK(A.q("-"),q),new A.jY(),q)
+n.bJ(A.aK(A.q("+"),q),new A.jV(),q)
+n.bJ(A.aK(A.q("-"),q),new A.jW(),q)
 n=r.ak()
-n.aF(A.aK(A.q("*"),q),new A.jZ(),q)
-n.aF(A.aK(A.q("/"),q),new A.k_(),q)
+n.aF(A.aK(A.q("*"),q),new A.jX(),q)
+n.aF(A.aK(A.q("/"),q),new A.jY(),q)
 n=r.ak()
-n.aF(A.aK(A.q("+"),q),new A.k0(),q)
-n.aF(A.aK(A.q("-"),q),new A.k1(),q)
+n.aF(A.aK(A.q("+"),q),new A.jZ(),q)
+n.aF(A.aK(A.q("-"),q),new A.k_(),q)
 return A.ke(A.pk(s,e,c,d,f),f)},
 $S:108}
-A.jT.prototype={
+A.jR.prototype={
 $1(a){return t.oD.a(a).a},
 $S:109}
-A.jU.prototype={
+A.jS.prototype={
 $2(a,b){return A.ow(A.f(a),t.eY.a(b))},
 $S:110}
-A.jV.prototype={
+A.jT.prototype={
 $3(a,b,c){A.f(a)
 t.k.a(b)
 A.f(c)
 return b},
 $S:111}
-A.jW.prototype={
+A.jU.prototype={
 $3(a,b,c){var s=t.k
 s.a(a)
 A.f(b)
@@ -6772,59 +6772,59 @@ return new A.af("^",A.j([a,s.a(c)],t.D),A.m9())},
 $C:"$3",
 $R:3,
 $S:11}
-A.jX.prototype={
+A.jV.prototype={
 $2(a,b){A.f(a)
 return t.k.a(b)},
 $S:113}
-A.jY.prototype={
+A.jW.prototype={
 $2(a,b){A.f(a)
-return new A.af("-",A.j([t.k.a(b)],t.D),new A.jS())},
+return new A.af("-",A.j([t.k.a(b)],t.D),new A.jQ())},
 $S:114}
-A.jS.prototype={
+A.jQ.prototype={
 $1(a){return J.mL(a)},
 $S:36}
+A.jX.prototype={
+$3(a,b,c){var s=t.k
+s.a(a)
+A.f(b)
+return new A.af("*",A.j([a,s.a(c)],t.D),new A.jP())},
+$C:"$3",
+$R:3,
+$S:11}
+A.jP.prototype={
+$2(a,b){return J.mK(a,b)},
+$S:14}
+A.jY.prototype={
+$3(a,b,c){var s=t.k
+s.a(a)
+A.f(b)
+return new A.af("/",A.j([a,s.a(c)],t.D),new A.jO())},
+$C:"$3",
+$R:3,
+$S:11}
+A.jO.prototype={
+$2(a,b){return J.mJ(a,b)},
+$S:14}
 A.jZ.prototype={
 $3(a,b,c){var s=t.k
 s.a(a)
 A.f(b)
-return new A.af("*",A.j([a,s.a(c)],t.D),new A.jR())},
+return new A.af("+",A.j([a,s.a(c)],t.D),new A.jN())},
 $C:"$3",
 $R:3,
 $S:11}
-A.jR.prototype={
-$2(a,b){return J.mK(a,b)},
+A.jN.prototype={
+$2(a,b){return J.mI(a,b)},
 $S:14}
 A.k_.prototype={
 $3(a,b,c){var s=t.k
 s.a(a)
 A.f(b)
-return new A.af("/",A.j([a,s.a(c)],t.D),new A.jQ())},
+return new A.af("-",A.j([a,s.a(c)],t.D),new A.jM())},
 $C:"$3",
 $R:3,
 $S:11}
-A.jQ.prototype={
-$2(a,b){return J.mJ(a,b)},
-$S:14}
-A.k0.prototype={
-$3(a,b,c){var s=t.k
-s.a(a)
-A.f(b)
-return new A.af("+",A.j([a,s.a(c)],t.D),new A.jP())},
-$C:"$3",
-$R:3,
-$S:11}
-A.jP.prototype={
-$2(a,b){return J.mI(a,b)},
-$S:14}
-A.k1.prototype={
-$3(a,b,c){var s=t.k
-s.a(a)
-A.f(b)
-return new A.af("-",A.j([a,s.a(c)],t.D),new A.jO())},
-$C:"$3",
-$R:3,
-$S:11}
-A.jO.prototype={
+A.jM.prototype={
 $2(a,b){return J.mM(a,b)},
 $S:14}
 A.kf.prototype={}
@@ -7770,9 +7770,9 @@ r(A.cX,A.ct)
 r(A.dH,A.cX)
 r(A.d9,A.dH)
 q(A.cm,[A.b5,A.dc])
-q(A.an,[A.eo,A.ee,A.ed,A.eU,A.jh,A.jj,A.iC,A.iB,A.iP,A.il,A.iA,A.fr,A.fs,A.fq,A.j5,A.j6,A.k7,A.jN,A.ia,A.ib,A.id,A.ie,A.ig,A.ih,A.ii,A.fN,A.fH,A.fE,A.fF,A.hi,A.fD,A.fO,A.fK,A.fJ,A.hg,A.hc,A.he,A.hd,A.h9,A.h8,A.hb,A.h7,A.h6,A.h2,A.h3,A.h4,A.fM,A.fL,A.fX,A.fW,A.fV,A.fR,A.hh,A.fS,A.fT,A.fQ,A.h1,A.h_,A.h0,A.fY,A.fZ,A.hs,A.ht,A.hu,A.i0,A.hx,A.hw,A.hv,A.hI,A.hN,A.hK,A.hL,A.hM,A.hZ,A.i_,A.hC,A.hD,A.hU,A.hE,A.hF,A.hG,A.hR,A.hO,A.hP,A.hr,A.hW,A.hY,A.hz,A.hB,A.hT,A.hQ,A.i2,A.hn,A.ho,A.hj,A.hk,A.hl,A.hp,A.hq,A.hm,A.fp,A.jT,A.jV,A.jW,A.jS,A.jZ,A.k_,A.k0,A.k1,A.iH,A.jg,A.iu,A.iv,A.iw,A.k9,A.jJ,A.jl,A.jm,A.jn,A.jy,A.jB,A.jC,A.jD,A.jE,A.jF,A.jG,A.jH,A.jo,A.jp,A.jq,A.jr,A.js,A.jt,A.ju,A.jv,A.jw,A.jI,A.jx,A.jz,A.jA,A.k5,A.k4,A.k3])
+q(A.an,[A.eo,A.ee,A.ed,A.eU,A.jh,A.jj,A.iC,A.iB,A.iP,A.il,A.iA,A.fr,A.fs,A.fq,A.j5,A.j6,A.k7,A.k2,A.ia,A.ib,A.id,A.ie,A.ig,A.ih,A.ii,A.fN,A.fH,A.fE,A.fF,A.hi,A.fD,A.fO,A.fK,A.fJ,A.hg,A.hc,A.he,A.hd,A.h9,A.h8,A.hb,A.h7,A.h6,A.h2,A.h3,A.h4,A.fM,A.fL,A.fX,A.fW,A.fV,A.fR,A.hh,A.fS,A.fT,A.fQ,A.h1,A.h_,A.h0,A.fY,A.fZ,A.hs,A.ht,A.hu,A.i0,A.hx,A.hw,A.hv,A.hI,A.hN,A.hK,A.hL,A.hM,A.hZ,A.i_,A.hC,A.hD,A.hU,A.hE,A.hF,A.hG,A.hR,A.hO,A.hP,A.hr,A.hW,A.hY,A.hz,A.hB,A.hT,A.hQ,A.i2,A.hn,A.ho,A.hj,A.hk,A.hl,A.hp,A.hq,A.hm,A.fp,A.jR,A.jT,A.jU,A.jQ,A.jX,A.jY,A.jZ,A.k_,A.iH,A.jg,A.iu,A.iv,A.iw,A.k9,A.jJ,A.jl,A.jm,A.jn,A.jy,A.jB,A.jC,A.jD,A.jE,A.jF,A.jG,A.jH,A.jo,A.jp,A.jq,A.jr,A.js,A.jt,A.ju,A.jv,A.jw,A.jI,A.jx,A.jz,A.jA,A.k5,A.k4,A.k3])
 r(A.bw,A.eo)
-q(A.ee,[A.i8,A.fw,A.ji,A.iQ,A.fC,A.i4,A.j4,A.j3,A.jM,A.fI,A.fG,A.fP,A.hf,A.ha,A.h5,A.fU,A.hJ,A.hH,A.hV,A.hX,A.hy,A.hA,A.hS,A.i1,A.jU,A.jX,A.jY,A.jR,A.jQ,A.jP,A.jO,A.ix])
+q(A.ee,[A.i8,A.fw,A.ji,A.iQ,A.fC,A.i4,A.j4,A.j3,A.k1,A.fI,A.fG,A.fP,A.hf,A.ha,A.h5,A.fU,A.hJ,A.hH,A.hV,A.hX,A.hy,A.hA,A.hS,A.i1,A.jS,A.jV,A.jW,A.jP,A.jO,A.jN,A.jM,A.ix])
 r(A.ds,A.bC)
 q(A.eU,[A.eS,A.cl])
 r(A.aT,A.c4)
@@ -7786,7 +7786,7 @@ r(A.dn,A.dR)
 q(A.dm,[A.dl,A.eC])
 q(A.dn,[A.eD,A.eE,A.eF,A.eG,A.eH,A.dq,A.eI])
 r(A.cW,A.f3)
-q(A.ed,[A.iD,A.iE,A.iV,A.iJ,A.iL,A.iK,A.iO,A.iN,A.iM,A.im,A.iz,A.j9,A.j_,A.iZ,A.k2,A.jK])
+q(A.ed,[A.iD,A.iE,A.iV,A.iJ,A.iL,A.iK,A.iO,A.iN,A.iM,A.im,A.iz,A.j9,A.j_,A.iZ,A.k0,A.jK])
 r(A.dX,A.c9)
 r(A.bF,A.dX)
 r(A.dN,A.bF)
@@ -8074,7 +8074,7 @@ s($,"qI","fn",()=>A.fl(B.aj))
 s($,"qJ","mB",()=>A.ox(!1))
 s($,"qq","kP",()=>{var q=A.al("cu"),p=q.h("bZ.R")
 return A.q9(q.h("d<bZ.R>").a(A.q6(new A.cu().gan(),p)),p)})
-s($,"qY","mG",()=>new A.k2().$0())
+s($,"qV","mG",()=>new A.k0().$0())
 s($,"qS","fo",()=>{var q=A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#input",t.A)
 return q==null?A.m(q):q})
 s($,"qP","kb",()=>{var q=A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#error",t.A)
@@ -8086,9 +8086,9 @@ s($,"qR","mD",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#formula-lab
 s($,"qT","mE",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#interaction-hint",t.A))
 s($,"r_","kX",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#toggle-grid",t.A))
 s($,"qZ","kW",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#toggle-axis",t.A))
-s($,"qX","kV",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#mode-auto",t.A))
-s($,"qV","kT",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#mode-2d",t.A))
-s($,"qW","kU",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#mode-3d",t.A))
+s($,"qY","kV",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#mode-auto",t.A))
+s($,"qW","kT",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#mode-2d",t.A))
+s($,"qX","kU",()=>A.bm(A.bn(A.bo(),"document",t.m),"querySelector","#mode-3d",t.A))
 s($,"qM","au",()=>new A.i6())
 s($,"qL","kR",()=>{if(A.pL(A.kL()))A.bp(A.br("Attempting to rewrap a JS function.",null))
 var q=function(a,b){return function(){return a(b)}}(A.or,A.kL())
