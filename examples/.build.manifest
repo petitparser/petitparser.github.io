@@ -3,6 +3,12 @@ bibtex/bibtex.dart.js
 bibtex/bibtex.html
 dart/dart.dart.js
 dart/dart.html
+gedcom/gedcom.dart.js
+gedcom/gedcom.html
+gedcom/samples/ada_lovelace.ged
+gedcom/samples/empty_template.ged
+gedcom/samples/house_of_tudor.ged
+gedcom/samples/starter_family.ged
 index.dart.js
 index.html
 json/json.dart.js
