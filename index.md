@@ -8,6 +8,14 @@ PetitParser makes writing parsers fast, enjoyable, and fully type-safe.
 
 Instead of configuring external code generators or writing cryptic regular expressions, PetitParser models grammars directly as composable objects in your programming language. Assemble small, specialized parsers as modular building blocks to model everything from configuration formats to full programming languages.
 
+<div class="callout-box">
+  <p><strong>Try PetitParser live in your browser.</strong> Build, visualize, and test grammars in real time, or explore ready-made parsers in action.</p>
+  <div class="callout-actions">
+    <a href="https://petitparser.github.io/examples/workbench/workbench.html" class="btn-cta">Open Grammar Workbench &rarr;</a>
+    <a href="https://petitparser.github.io/examples/index.html" class="btn-cta btn-cta-secondary">Explore Interactive Examples &rarr;</a>
+  </div>
+</div>
+
 - **Composable**: Combine basic parsers using intuitive operators (`&`, `|`, `.optional()`, `.star()`) without separate grammar files.
 - **Type-Safe**: Transform text directly into strongly typed models, syntax trees, records, and pattern-matched objects.
 - **High Performance**: Optimized character predicates and dedicated fast-path parsing keep execution fast and memory-efficient.
@@ -29,15 +37,6 @@ void main() {
   print(result.value); // ('port', 8080)
 }
 ```
-
-## Interactive Examples
-
-Experience PetitParser live in your browser. Explore interactive grammar visualizers, programming languages, interpreters, and format parsers:
-
-<div class="callout-box">
-  <p>Run live parsers, inspect syntax trees, and experiment with complete grammars: Dart, Pascal, Smalltalk, Lisp, Prolog, Regular Expressions, JSON, XML, BibTeX, and more.</p>
-  <a href="https://petitparser.github.io/examples/index.html" class="btn-cta">Explore Interactive Examples &rarr;</a>
-</div>
 
 ## Supported Languages
 

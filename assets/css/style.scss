@@ -38,6 +38,12 @@ a {
     line-height: 1.6;
   }
 
+  .callout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
   .btn-cta {
     display: inline-block;
     padding: 0.7rem 1.4rem;
@@ -45,16 +51,31 @@ a {
     font-weight: 600;
     color: #ffffff;
     background-color: #003962;
+    border: 1px solid #003962;
     border-radius: 4px;
     text-decoration: none;
-    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
     box-shadow: 0 2px 4px rgba(0, 57, 98, 0.15);
 
     &:hover {
       background-color: #0e5f8e;
+      border-color: #0e5f8e;
       text-decoration: none;
       transform: translateY(-1px);
       box-shadow: 0 4px 8px rgba(0, 57, 98, 0.2);
+    }
+  }
+
+  .btn-cta-secondary {
+    color: #003962;
+    background-color: #ffffff;
+    border-color: #003962;
+    box-shadow: none;
+
+    &:hover {
+      color: #ffffff;
+      background-color: #003962;
+      border-color: #003962;
     }
   }
 }
