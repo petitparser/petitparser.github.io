@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Tree Editor</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    /* Page-specific editor metrics overriding shared defaults */
+    .editor-container {
+      --editor-height: 300px;
+      --editor-font-size: 13.5px;
+      --editor-line-height: 21px;
+      --editor-tab-size: 2;
+      --editor-white-space: pre;
+      --editor-word-break: normal;
+      margin-bottom: 0.8rem;
+    }
+
+    /* GEDCOM syntax classes */
+    .hl-level-0 { color: #003962; font-weight: 700 !important; }
+    .hl-level { color: #8c959f; }
+    .hl-xref { color: #0550ae; font-weight: 600 !important; }
+    .hl-tag-record { color: #8250df; font-weight: 700 !important; }
+    .hl-tag { color: #0e5f8e; font-weight: 600 !important; }
+    .hl-tag-custom { color: #9a6700; font-style: italic; }
+    .hl-pointer {
+      color: #116329;
+      font-weight: 600 !important;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+    .hl-surname { color: #cf222e; font-weight: 600 !important; }
+    .hl-date { color: #953800; }
+    .hl-value { color: #24292f; }
+    .hl-active-record {
+      background-color: rgba(14, 95, 142, 0.08);
+      border-radius: 2px;
+    }
+
+    /* Interactive SVG canvas */
+    .tree-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(580px, 70vh, 840px);
+      min-height: 580px;
+      border: 1px solid var(--color-border);
+      border-radius: 0 0 var(--border-radius) var(--border-radius);
+      background:
+        radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-color: #fbfcfe;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+    }
+    .tree-canvas-wrap.dragging {
+      cursor: grabbing;
+    }
+    .tree-canvas-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tree-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--color-text-muted);
+      font-size: 1.5rem;
+    }
+    .tree-person {
+      cursor: pointer;
+    }
+    .tree-person rect.card-bg {
+      transition: filter 0.15s ease, stroke-width 0.15s ease;
+    }
+    .tree-person:hover rect.card-bg {
+      filter: drop-shadow(0 3px 8px rgba(0, 57, 98, 0.18));
+    }
+    .tree-family {
+      cursor: pointer;
+    }
+    .tree-family:hover circle,
+    .tree-family:hover rect {
+      fill: #0e5f8e;
+      stroke: #003962;
+    }
+    .tree-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.8rem;
+      font-size: 1.25rem;
+      color: var(--color-text-muted);
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+
+    /* Inspector layout & genealogy events */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 64rem) {
+      .inspector-grid {
+        grid-template-columns: 1.3fr 1fr;
+      }
+    }
+    .relative-group {
+      margin-bottom: 1.4rem;
+    }
+    .relative-group-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .event-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+      font-size: 1.35rem;
+    }
+    .event-item-meta {
+      font-size: 1.25rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Clickable AST record tree */
+    .ast-line {
+      cursor: pointer;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+    }
+    .ast-line:hover {
+      background-color: rgba(14, 95, 142, 0.1);
+    }
+    .ast-offset {
+      color: #9ca3af;
+      font-size: 1.15rem;
+      margin-left: 0.6rem;
+    }
+
+    /* Visualization panel container */
+    .viz-panel-wrap {
+      width: 100%;
+      min-height: 580px;
+      max-height: 76vh;
+      border: 1px solid var(--color-border);
+      border-radius: 0 0 var(--border-radius) var(--border-radius);
+      background: #fbfcfe;
+      overflow: auto;
+    }
+    .viz-panel-wrap svg {
+      display: block;
+      margin: 0 auto;
+    }
+    .fan-wedge {
+      cursor: pointer;
+      transition: filter 0.12s ease;
+    }
+    .fan-wedge:hover {
+      filter: brightness(0.95);
+    }
+    .timeline-row {
+      cursor: pointer;
+    }
+    .timeline-row:hover rect.timeline-row-bg {
+      fill: rgba(14, 95, 142, 0.06);
+    }
+    .kinship-wrap {
+      padding: 2rem;
+    }
+    .kinship-summary {
+      font-size: 1.45rem;
+      color: var(--color-text);
+      margin-bottom: 1.6rem;
+      padding: 1.2rem 1.4rem;
+      background: #f8fafc;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+    }
+    .kinship-relations {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .kinship-relation-line {
+      line-height: 1.45;
+      color: var(--color-primary);
+    }
+    .kinship-relation-badge {
+      display: inline-block;
+      padding: 0.1rem 0.65rem;
+      margin: 0 0.2rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #003962;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    .kinship-meta {
+      margin-top: 0.6rem;
+      font-size: 1.2rem;
+      color: var(--color-text-muted);
+    }
+    .kinship-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+    .kinship-card {
+      min-width: 185px;
+      max-width: 240px;
+      padding: 1rem 1.2rem;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid #0e5f8e;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .kinship-card:hover {
+      box-shadow: 0 3px 10px rgba(0, 57, 98, 0.14);
+      border-color: var(--color-accent);
+    }
+    .kinship-card.selected {
+      background: #f0f7fc;
+      border-color: var(--color-primary);
+    }
+    .kinship-card-title {
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 1.4rem;
+    }
+    .kinship-card-meta {
+      font-size: 1.2rem;
+      color: var(--color-text-muted);
+      margin-top: 0.25rem;
+    }
+    .kinship-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.45rem 0.85rem;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 14px;
+      color: #92400e;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .kinship-link-role {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+    .kinship-link:hover {
+      background: #fde68a;
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1 class="project-name">Family Tree Editor</h1>
+    <h2 class="project-tagline">Parses, validates, edits, and visualizes GEDCOM genealogy files with live syntax highlighting, click navigation, and interactive family tree visualizations.</h2>
+    <div class="header-nav">
+      <a class="btn" href="https://petitparser.github.io/">Website</a>
+      <a class="btn" href="../index.html">Examples</a>
+      <a class="btn" href="https://github.com/petitparser/dart-petitparser-examples/blob/main/lib/gedcom.dart" target="_blank" rel="noopener">Source</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="action-bar">
+        <div class="button-group">
+          <button type="button" class="preset-btn active" id="btn-ada">Ada Lovelace</button>
+          <button type="button" class="preset-btn" id="btn-tudor">Tudor Dynasty</button>
+          <button type="button" class="preset-btn" id="btn-starter">Starter Tree</button>
+          <button type="button" class="preset-btn" id="btn-empty">New Empty</button>
+        </div>
+        <div class="control-group">
+          <label for="file-import" class="button button-outline button-sm">Import .ged</label>
+          <input type="file" id="file-import" class="visually-hidden" accept=".ged,.gedcom,.txt">
+          <button type="button" class="button button-sm" id="btn-export">Download .ged</button>
+        </div>
+      </div>
+
+      <h2>Genealogy Source Editor</h2>
+      <div class="editor-container">
+        <div id="editor-highlight" class="editor-highlight"></div>
+        <textarea id="input" class="editor-input" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </div>
+
+      <div class="editor-nav">
+        <div id="editor-breadcrumb" class="editor-breadcrumb">Click any line to inspect or Cmd/Ctrl+Click a <code>@POINTER@</code> to jump.</div>
+        <div id="pointer-jump" class="pointer-jump"></div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <div id="parse-error" class="alert-error" style="display:none;padding:1rem 1.4rem;border-radius:4px;margin-top:0.8rem;"></div>
+    </div>
+
+    <div class="card tabs">
+      <div class="tab-buttons">
+        <button type="button" class="active">Visualizations</button>
+        <button type="button">Person Inspector</button>
+        <button type="button">Directory</button>
+        <button type="button">Records &amp; Validation</button>
+      </div>
+
+      <!-- Tab 1: Interactive Visualizations -->
+      <div id="panel-tree" class="tab-body active">
+        <div class="action-bar" style="margin-bottom:1rem;">
+          <div class="button-group">
+            <button type="button" class="preset-btn active" id="btn-viz-graph">Family Graph</button>
+            <button type="button" class="preset-btn" id="btn-viz-fan">Fan Chart</button>
+            <button type="button" class="preset-btn" id="btn-viz-timeline">Lifespan Timeline</button>
+            <button type="button" class="preset-btn" id="btn-viz-kinship">Kinship Path</button>
+          </div>
+          <div class="control-group">
+            <button type="button" class="button-sm" id="btn-add-parent">+ Add Parent</button>
+            <button type="button" class="button-sm" id="btn-add-spouse">+ Add Spouse</button>
+            <button type="button" class="button-sm" id="btn-add-child">+ Add Child</button>
+            <button type="button" class="button-outline button-sm" id="btn-new-person">+ New Person</button>
+          </div>
+        </div>
+
+        <div class="panel-toolbar">
+          <div id="graph-controls" class="control-group">
+            <select id="select-scope" title="Tree Scope">
+              <option value="focused">Focused (Pedigree + Descendants)</option>
+              <option value="full">Full Document Graph</option>
+            </select>
+            <select id="select-layout" title="Layout Algorithm">
+              <option value="layered" selected>Layered Layout (Sugiyama)</option>
+              <option value="tree">Tree Layout (Buchheim-Walker)</option>
+              <option value="stress">Stress Majorization</option>
+            </select>
+            <select id="select-orientation" title="Flow Orientation">
+              <option value="ltr" selected>Left → Right</option>
+              <option value="ttb">Top → Bottom</option>
+            </select>
+            <button type="button" class="preset-btn" id="btn-zoom-out" title="Zoom Out">−</button>
+            <button type="button" class="preset-btn" id="btn-fit" title="Fit to View">Fit</button>
+            <button type="button" class="preset-btn" id="btn-zoom-in" title="Zoom In">+</button>
+          </div>
+          <div id="fan-controls" class="control-group" style="display:none;">
+            <label for="select-fan-gens" style="margin:0;">Generations:</label>
+            <select id="select-fan-gens" title="Ancestor Generations">
+              <option value="3">3 Generations</option>
+              <option value="4" selected>4 Generations</option>
+              <option value="5">5 Generations</option>
+            </select>
+            <span id="fan-focus-label" class="hint" style="margin:0;"></span>
+          </div>
+          <div id="timeline-controls" class="control-group" style="display:none;">
+            <label for="select-timeline-sort" style="margin:0;">Sort:</label>
+            <select id="select-timeline-sort" title="Sort Timeline">
+              <option value="birth" selected>Birth Year</option>
+              <option value="name">Name</option>
+            </select>
+            <label class="checkbox-label">
+              <input type="checkbox" id="check-timeline-undated">
+              Include undated
+            </label>
+          </div>
+          <div id="kinship-controls" class="control-group" style="display:none;">
+            <label for="kinship-from" style="margin:0;">From:</label>
+            <select id="kinship-from" title="Start Individual"></select>
+            <button type="button" class="preset-btn" id="btn-kinship-swap" title="Swap Individuals">⇄ Swap</button>
+            <label for="kinship-to" style="margin:0;">To:</label>
+            <select id="kinship-to" title="Target Individual"></select>
+          </div>
+        </div>
+
+        <div id="tree-canvas" class="tree-canvas-wrap"></div>
+        <div id="fan-canvas" class="viz-panel-wrap" style="display:none;"></div>
+        <div id="timeline-canvas" class="viz-panel-wrap" style="display:none;"></div>
+        <div id="kinship-canvas" class="viz-panel-wrap kinship-wrap" style="display:none;"></div>
+
+        <div class="tree-legend">
+          <div class="legend-items">
+            <span><span class="legend-dot" style="background:#0e5f8e;"></span>Male</span>
+            <span><span class="legend-dot" style="background:#be185d;"></span>Female</span>
+            <span><span class="legend-dot" style="background:#7c3aed;"></span>Non-binary</span>
+            <span><span class="legend-dot" style="background:#64748b;"></span>Unknown</span>
+            <span><span class="legend-dot" style="background:#d97706;"></span>Family Union</span>
+          </div>
+          <span id="tree-info">Click a person to focus, double-click to edit in Person Inspector.</span>
+        </div>
+      </div>
+
+      <!-- Tab 2: Person & Family Inspector -->
+      <div id="panel-inspector" class="tab-body"></div>
+
+      <!-- Tab 3: Directory -->
+      <div id="panel-directory" class="tab-body">
+        <div class="input-row" style="margin-bottom:1.4rem;">
+          <input type="search" id="directory-search" placeholder="Filter people, families, places, or IDs...">
+        </div>
+        <div id="directory-content"></div>
+      </div>
+
+      <!-- Tab 4: Record Tree (AST) & Diagnostics -->
+      <div id="panel-records" class="tab-body">
+        <div id="diagnostics-panel"></div>
+        <h3 style="margin-top:1.6rem;">Lossless Record Tree (click any line to jump in editor)</h3>
+        <div id="ast-panel" class="output-panel"></div>
+      </div>
+    </div>
+
+    <div class="card markdown-body">
+      <script type="text/markdown">
+## About Family Tree Editor
+
+This interactive tool demonstrates parsing, editing, validating, and visualizing **GEDCOM (5.5 / 5.5.1 / 7.0)** genealogy files using **PetitParser**.
+
+### Key Features
+
+- **Lossless Hierarchical Model**: Preserves every GEDCOM tag, including vendor extensions (`_UID`, `_MARNM`) and `CONT`/`CONC` multiline continuations, while exposing strongly-typed domain views (`GedcomIndividual`, `GedcomFamily`, `GedcomEvent`, `GedcomName`, `GedcomDate`, `GedcomSource`, `GedcomNote`).
+- **Source Offsets & Click Navigation**: Every `GedcomRecord` tracks `start`/`lineStop`/`stop` offsets (excluded from equality), driving AST-based syntax highlighting, active-record shading, and bi-directional click navigation between the text editor, visualizations, and auto-saving inspector.
+- **Multiple Family Visualizations**: Interactive bipartite Family Graph (`Layered`, `Tree`, and `Stress Majorization` layouts), Ahnentafel Pedigree Fan Chart, chronological Lifespan Timeline, and shortest Kinship Path explorer.
+      </script>
+    </div>
+
+    <footer>
+      Built with <a href="https://petitparser.github.io/">PetitParser</a> and <a href="https://pub.dev/packages/more">More</a>.
+    </footer>
+  </main>
+
+  <script src="gedcom.dart.js"></script>
+</body>
+</html>
