@@ -15,11 +15,21 @@ a {
   &:hover {
     text-decoration: underline;
   }
+
+  &:focus-visible {
+    outline: 2px solid #0e5f8e;
+    outline-offset: 2px;
+  }
 }
 
 .main-content {
   h1, h2, h3, h4, h5, h6 {
     color: #003962;
+  }
+
+  pre:focus-visible {
+    outline: 2px solid #0e5f8e;
+    outline-offset: 2px;
   }
 }
 
@@ -37,46 +47,152 @@ a {
     font-size: 1.05rem;
     line-height: 1.6;
   }
+}
 
-  .callout-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+.tools-actions {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.75rem;
+  margin-block-start: 1.25rem;
+}
+
+.btn-cta {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #003962;
+  border: 1px solid #003962;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 57, 98, 0.15);
+
+  &:hover {
+    background-color: #0e5f8e;
+    border-color: #0e5f8e;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 57, 98, 0.2);
   }
+}
 
-  .btn-cta {
-    display: inline-block;
-    padding: 0.7rem 1.4rem;
-    font-size: 1rem;
-    font-weight: 600;
+.btn-cta-secondary {
+  color: #003962;
+  background-color: #ffffff;
+  border-color: #003962;
+  box-shadow: none;
+
+  &:hover {
     color: #ffffff;
     background-color: #003962;
-    border: 1px solid #003962;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
-    box-shadow: 0 2px 4px rgba(0, 57, 98, 0.15);
+    border-color: #003962;
+  }
+}
 
-    &:hover {
-      background-color: #0e5f8e;
-      border-color: #0e5f8e;
-      text-decoration: none;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 8px rgba(0, 57, 98, 0.2);
-    }
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem 1.5rem;
+}
+
+.tool-card {
+  margin: 0;
+  border: 1px solid #dce6ec;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #f7f9fb;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: #0e5f8e;
+    box-shadow: 0 4px 12px rgba(0, 57, 98, 0.1);
   }
 
-  .btn-cta-secondary {
-    color: #003962;
-    background-color: #ffffff;
-    border-color: #003962;
-    box-shadow: none;
+  figcaption {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: #55606e;
 
-    &:hover {
-      color: #ffffff;
-      background-color: #003962;
-      border-color: #003962;
+    strong {
+      display: block;
+      color: #003962;
+      margin-block-end: 0.2rem;
+      font-size: 0.98rem;
     }
   }
 }
 
+.tool-card-media {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: #{"16 / 10"};
+  background-color: #1f1f1f;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+.tools-note {
+  margin-block: 0.75rem 0;
+  font-size: 0.88rem;
+  color: #606c71;
+}
+
+.language-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.5rem;
+  list-style: none;
+  padding-inline-start: 0;
+  margin-block: 0.75rem 1.25rem;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid #dce6ec;
+    border-radius: 999px;
+    background-color: #f7f9fb;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: #003962;
+      border-color: #003962;
+      color: #ffffff;
+      text-decoration: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-cta,
+  .tool-card,
+  .language-list a {
+    transition: none;
+  }
+
+  .btn-cta:hover {
+    transform: none;
+  }
+}
